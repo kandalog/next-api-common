@@ -1,0 +1,17 @@
+services:
+  front:
+    build:
+      context: .
+      dockerfile: ./.docker/frontend/Dockerfile
+    env_file: ./.docker/frontend/.env
+    tty: true
+    volumes:
+      - frontend-node-modules:/usr/src/app/node_modules
+      - ./frontend:/usr/src/app
+    ports:
+      - "3000:3000"
+    environment:
+      - TZ=Asia/Tokyo
+
+volumes:
+  frontend-node-modules:
